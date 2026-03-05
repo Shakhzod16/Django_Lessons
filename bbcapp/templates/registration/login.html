@@ -1,0 +1,49 @@
+{% extends 'index.html'%}
+{% load static%}
+{% block content %}
+
+<div class="section">
+
+    <div class="row d-flex justify-content-center">
+        <div class="col-6">
+            <form action="{% url 'login' %}" method="POST">
+            {% csrf_token %}
+
+
+                <h5>{{form.username.label}}</h5>
+                <span>{{form.username}}</span>
+
+
+
+
+                <h5>{{form.password.label}}</h5>
+                <span >{{form.password}}</span>
+
+
+                 <br><br>
+                <button class="btn btn-danger" type="submit">login</button>
+
+            </form>
+              <div class="row">
+        {% if form.errors %}
+            <h4>Login or password entered incorrectly!</h4>
+        {% endif%}
+        <h6>
+            <a href="{% url 'password_reset'%}">
+                Forgot your password?
+        </a>
+        </h6>
+        <br>
+        <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+        </form>
+  </div>
+</div>
+            <br><br><br>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

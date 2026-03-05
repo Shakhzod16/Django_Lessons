@@ -1,0 +1,30 @@
+{% extends 'index.html' %} {% load static %} {% block content %}
+
+<div class="section">
+	<div class="columns box is-centered">
+		<div class="row d-flex justify-content-center">
+			<div class="col-6">
+				<h1 class="title is-1">Register</h1>
+				<form action="{% url 'register' %}" method="POST">
+					{% csrf_token %}
+
+					<h5>{{form.username.label}}</h5>
+					<span>{{form.username}}</span>
+
+					<h5>{{form.email.label}}</h5>
+					<span>{{form.email}}</span>
+
+					<h5>{{form.password1.label}}</h5>
+					<span>{{form.password1}}</span>
+
+					<h5>{{form.password2.label}}</h5>
+					<span>{{form.password2}}</span>
+
+					<button type="submit" class="btn btn-danger">Register</button>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	{% endblock %}
+</div>

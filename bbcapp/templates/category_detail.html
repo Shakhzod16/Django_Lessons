@@ -1,0 +1,25 @@
+{% extends "index.html" %}
+
+
+{% block content %}
+
+<div class="row d-flex justify-content-center">
+
+    {% for c in category_detail.categories.all %}
+    <div class="col-6">
+        <div class="card">
+            <img src="{{ c.image.url }}" class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">{{ c.title }}</h5>
+                <p class="card-text">{{ c.description }}.</p>
+                <b>{{ c.date_pub }}</b>
+                
+            </div>
+        </div>
+    </div>
+
+    {% endfor %}
+</div>
+
+
+{% endblock content %}
