@@ -2,27 +2,138 @@
 {% load static%}
 {% block content %}
 
-<div class="section">
+<style>
+    .section{
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg,#569aff,#ff4b2b);
+        font-family: Arial, Helvetica, sans-serif;
+    }
 
+    .col-6{
+        width: 400px;
+        height: 500px;
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h5{
+        margin-top: 15px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    input{
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        margin-top: 5px;
+        margin-bottom: 10px;
+        transition: 0.3s;
+        outline: none;
+    }
+
+    input:focus{
+        border-color: #ff416c;
+        box-shadow: 0 0 5px rgba(255,65,108,0.5);
+    }
+
+    .btn-danger{
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: none;
+        background: linear-gradient(135deg,#ff416c,#ff4b2b);
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-danger:hover{
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    h4{
+        color: red;
+        margin-top: 15px;
+        text-align: center;
+    }
+
+    h6 a{
+        text-decoration: none;
+        color: #41e3ff;
+        font-weight: 500;
+    }
+
+    h6 a:hover{
+        text-decoration: underline;
+    }
+
+    form button[type="submit"]{
+        margin-top: 10px;
+    }
+
+    form button[type="submit"]{
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #ff7b47;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button[type="submit"]:hover{
+    background: #f55920;
+    transform: translateY(-2px);
+}
+
+h6 a{
+    display: inline-block;
+    margin-top: 10px;
+    color: #ff416c;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+h6 a:hover{
+    color: #ff4b2b;
+    text-decoration: underline;
+}
+</style>
+
+<div class="section">
+    
     <div class="row d-flex justify-content-center">
         <div class="col-6">
             <form action="{% url 'login' %}" method="POST">
             {% csrf_token %}
-
+                
 
                 <h5>{{form.username.label}}</h5>
                 <span>{{form.username}}</span>
-
-
-
-
+            
+                
+               
+    
                 <h5>{{form.password.label}}</h5>
                 <span >{{form.password}}</span>
-
-
+    
+                
                  <br><br>
                 <button class="btn btn-danger" type="submit">login</button>
-
+                
             </form>
               <div class="row">
         {% if form.errors %}
@@ -38,7 +149,7 @@
                 {% csrf_token %}
                 <button type="submit">Logout</button>
         </form>
-  </div>
+  </div> 
 </div>
             <br><br><br>
         </div>

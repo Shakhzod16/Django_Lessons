@@ -10,7 +10,105 @@
 </head>
 <body>
     
+<style>
+/* NAVBAR STYLE */
 
+.navbar{
+    background: linear-gradient(135deg,#c7c9cb,#d1c8c6) !important;
+    padding: 15px 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.navbar-brand{
+    font-size: 22px;
+    font-weight: 700;
+    color: white !important;
+}
+
+.navbar-brand:hover{
+    color: #ffe0d6 !important;
+}
+
+.nav-link{
+    color: white !important;
+    font-weight: 500;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+
+.nav-link:hover{
+    color: #ffe0d6 !important;
+    transform: translateY(-2px);
+}
+
+/* Navbar buttons */
+
+.navbar .btn-warning{
+    border-radius: 8px;
+    border: none;
+    padding: 8px 18px;
+    margin-left: 8px;
+    font-weight: 600;
+    background: white;
+    color: #ff4b2b;
+    transition: 0.3s;
+}
+
+.navbar .btn-warning:hover{
+    background: #ffd6c8;
+    transform: translateY(-2px);
+}
+
+/* Search input */
+
+.navbar input{
+    border-radius: 8px;
+    border: none;
+    padding: 8px 12px;
+}
+
+.navbar input:focus{
+    box-shadow: 0 0 5px rgba(255,255,255,0.7);
+}
+
+.navbar .btn-outline-success{
+    border-radius: 8px;
+    border: none;
+    background: white;
+    color: #ff4b2b;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar .btn-outline-success:hover{
+    background: #ffd6c8;
+}
+
+
+/* Sahifa strukturasini to‘g‘rilash */
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Footer style */
+.row.bg-dark{
+    background: #000 !important;
+    color: white;
+    text-align: center;
+    padding: 25px 0;
+    margin-top: auto;
+}
+
+/* Footer text */
+.row.bg-dark h1{
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+</style>
 
     <nav class="navbar navbar-expand-lg bg-body-tertiary">
   <div class="container-fluid">
@@ -31,9 +129,12 @@
         <a href="{% url 'register' %}">
           <button class="btn btn-warning">Sign In</button>
         </a>
+        <a href="{% url 'login' %}">
+          <button class="btn btn-warning">Login</button>
+        </a>
       </ul>
-      <form class="d-flex" role="search">
-        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+      <form action="{% url 'search' %}" class="d-flex" role="search" method="GET">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" name="search"/>
         <button class="btn btn-outline-success" type="submit">Search</button>
       </form>
     </div>
@@ -62,7 +163,7 @@
 
 {% endblock %}
 
-<div class="row bg-dark text-center text-white">
+<div class="row bg-dark text-center ">
     <h1>Footer</h1>
 </div>
 

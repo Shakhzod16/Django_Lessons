@@ -2,6 +2,7 @@ from django.shortcuts import render , redirect
 from django.http import HttpResponse
 from .models import Post, Category
 from .forms import RegisterForm
+from django.db.models import Q
 
 
 
@@ -31,3 +32,10 @@ def register(request):
     else:
         form = RegisterForm()
     return render(request, 'registration/register.html', {'form': form})
+
+
+def search(request):
+    query = request.GET.get('search')
+    search_obj = Post.objects.filter(Q(title__icontains=query) | Q(content__icontains=query))
+    return render(request, 'search.html', {'search_obj': search_obj})
+    
